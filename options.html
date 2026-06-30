@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BCT Notes Bulk Downloader — Options</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 18px; }
+  label { display: block; margin-top: 18px; font-weight: 600; }
+  .hint { font-size: 12px; color: #666; margin-top: 4px; }
+  input[type="text"], input[type="number"] { font: inherit; padding: 6px 8px; width: 100%; box-sizing: border-box; margin-top: 4px; }
+  input[type="number"] { width: 120px; }
+  button { font: inherit; padding: 8px 16px; margin-top: 22px; cursor: pointer; }
+  #status { margin-top: 10px; color: #2a7a2a; min-height: 1em; }
+  code { background: #f1f1f1; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+  <h1>BCT Notes Bulk Downloader — Options</h1>
+
+  <label for="folder-pattern">Download folder pattern</label>
+  <input type="text" id="folder-pattern" />
+  <div class="hint">
+    Where files are saved, relative to your browser's default downloads folder.
+    Use <code>{course}</code> and <code>{filename}</code> as placeholders; any other
+    text is used literally as folder/file name segments.
+    Default: <code>BCT Notes/{course}/{filename}</code>
+  </div>
+
+  <label for="max-concurrent">Max concurrent downloads</label>
+  <input type="number" id="max-concurrent" min="1" max="5" step="1" />
+  <div class="hint">
+    Signed download URLs expire after 15 minutes and Cloudflare R2 may rate-limit
+    too many simultaneous requests, so keep this low (1–5).
+  </div>
+
+  <div>
+    <button id="save-btn">Save</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

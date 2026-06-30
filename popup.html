@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BCT Notes Bulk Downloader</title>
+<style>
+  body { font: 13px system-ui, sans-serif; width: 340px; margin: 0; padding: 12px; }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  h2 { font-size: 12px; margin: 0 0 6px; color: #333; }
+  section { margin-bottom: 4px; }
+  hr { border: none; border-top: 1px solid #eee; margin: 12px 0; }
+  button { font: inherit; padding: 6px 10px; margin-right: 6px; cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.5; }
+  #file-list, #attachment-list { max-height: 200px; overflow-y: auto; border: 1px solid #ddd; margin: 8px 0; padding: 4px; }
+  .file-row { display: flex; align-items: flex-start; gap: 6px; padding: 3px 0; }
+  .file-row input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+  .file-info { display: flex; flex-direction: column; min-width: 0; }
+  .file-name { word-break: break-all; }
+  .file-meta { font-size: 11px; color: #888; }
+  #status { margin-top: 8px; color: #555; }
+  .empty { color: #888; padding: 8px; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>BCT Notes Bulk Downloader</h1>
+
+  <section>
+    <h2>Captured Attachments (this tab)</h2>
+    <div>
+      <button id="select-all-btn">Select All</button>
+      <button id="download-attachments-btn" disabled>Download Selected</button>
+    </div>
+    <div id="attachment-list"><div class="empty">No attachments captured yet.</div></div>
+  </section>
+
+  <hr />
+
+  <section>
+    <h2>Scan This Page</h2>
+    <div>
+      <button id="scan-btn">Scan This Page</button>
+      <button id="download-btn" disabled>Download Selected</button>
+    </div>
+    <div id="file-list"><div class="empty">No files scanned yet.</div></div>
+  </section>
+
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

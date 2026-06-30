@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "BCT Notes Bulk Downloader",
+  "version": "1.0.0",
+  "description": "Bulk-download notes/files hosted on bctnotes.com directly from the browser.",
+  "minimum_chrome_version": "102",
+
+  "permissions": [
+    "downloads",
+    "storage",
+    "scripting",
+    "webRequest",
+    "notifications"
+  ],
+
+  "host_permissions": [
+    "https://bctnotes.com/*",
+    "https://*.bctnotes.com/*",
+    "https://*.r2.cloudflarestorage.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://bctnotes.com/*", "https://*.bctnotes.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_title": "BCT Notes Bulk Downloader",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
